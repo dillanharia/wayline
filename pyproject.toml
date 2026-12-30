@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wayline"
+dynamic = ["version"]
+description = "Desktop GPS route simulation and location testing toolkit for iOS devices"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+    { name = "Dillan Haria" }
+]
+
+[tool.setuptools.dynamic]
+version = { attr = "wayline.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["wayline", "wayline.*"]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<10",
+    "ruff>=0.9,<1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "UP",
+    "B",
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
