@@ -17,3 +17,12 @@ version = { attr = "wayline.__version__" }
 
 [tool.setuptools.packages.find]
 include = ["wayline", "wayline.*"]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<10"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
